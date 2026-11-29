@@ -7,6 +7,7 @@ export const DEFAULTS = {
   TAVPOS_BASE_URL: 'https://tavpos.com',
   TAVPOS_API_PATH: '/api/orders',
   PORT: '8787',
+  RAILS_URL: 'http://localhost:8787',
 };
 
 export function loadConfig(env = process.env) {

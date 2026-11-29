@@ -79,3 +79,23 @@ Never commit keys, certificates, `.env`, or tokens. `.gitignore` excludes them.
 Crypto settlement and the USDT watch-only / hard-trust wallet live in
 https://github.com/imanbarati/x402-usdt-wallet . Phase 3 of that roadmap links
 x402 settlement to this bridge's `POST /invoice/submit`.
+
+## Payment-to-invoice handoff (x402 settlement -> Moadian)
+
+| Endpoint | Purpose |
+|---|---|
+| `POST /orders/:id/payment-link` | creates an x402 resource link for an order, status `pending` |
+| `GET /payments/:id` | payment status |
+| `GET /payments` | all payment records |
+| `POST /payments/webhook` | signed settlement callback; marks the order paid and builds the invoice |
+
+The webhook requires `X-Signature: sha256=<HMAC-SHA256(body, WEBHOOK_SECRET)>`; unsigned
+requests get 401. A signed settlement sets `status: paid`, stores the tx hash and payer,
+and returns a validated Moadian invoice ready for `POST /invoice/submit`. Records persist to
+`BRIDGE_DATA_DIR/payments.json` (gitignored).
+
+Set `RAILS_URL` to the Worker base URL and `WEBHOOK_SECRET` to the same value configured in
+the x402 Worker for this bridge to accept its callbacks.
+
+Verified locally: 7/7 tests pass, and an HTTP smoke test covered link creation (201),
+unsigned webhook (401), signed webhook (paid, invoice `errors: []`) and final state.
