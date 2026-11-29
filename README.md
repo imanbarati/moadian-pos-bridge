@@ -73,3 +73,9 @@ Never commit keys, certificates, `.env`, or tokens. `.gitignore` excludes them.
 - `GET /sources/*` endpoints are pass-through proxies and require live credentials.
 - No retries, queue, idempotency store, or audit log yet — add before production use.
 - No government branding or official claims are reproduced from the reference apps.
+
+## Related roadmap
+
+Crypto settlement and the USDT watch-only / hard-trust wallet live in
+https://github.com/imanbarati/x402-usdt-wallet . Phase 3 of that roadmap links
+x402 settlement to this bridge's `POST /invoice/submit`.
