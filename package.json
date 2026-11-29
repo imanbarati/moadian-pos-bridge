@@ -1,0 +1,14 @@
+{
+  "name": "moadian-pos-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dependency-free bridge: POS / CRM / WooCommerce orders to Iranian Moadian e-invoices",
+  "scripts": {
+    "check": "node src/cli.js check",
+    "preview": "node src/cli.js preview",
+    "serve": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" }
+}

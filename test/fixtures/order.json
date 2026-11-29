@@ -1,0 +1,10 @@
+{
+  "id": 1042,
+  "number": "SO-1042",
+  "date_created": "2026-11-29T10:30:00",
+  "total": "118000",
+  "line_items": [
+    { "name": "POS Terminal", "sku": "POS-7210", "quantity": 1, "price": "100000", "total": "100000", "vat_rate": 9 },
+    { "name": "Installation", "sku": "SERVICE-INSTALL", "quantity": 1, "price": "8000", "total": "8000", "vat_rate": 9 }
+  ]
+}
